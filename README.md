@@ -81,6 +81,16 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Tina dark mode
+
+The admin follows the OS light/dark setting. Tina has no theme support, so
+`tina/darkMode.ts` (run from `cmsCallback` in `tina/config.ts`) rewrites every
+colour in Tina's CSS as `light-dark(original, dark)` using one lightness rule,
+without targeting class names. Custom admin CSS in `public/tina/editor-styles.css`
+is rewritten too; write a colour as `light-dark(x, x)` to keep it fixed in both
+themes. To force a theme, run `localStorage.tinaTheme = "dark"` (or `"light"`)
+in the admin's console and reload.
+
 ## 👀 Want to learn more?
 
 Check out the [TinaCMS documentation](https://tina.io/docs) and the [Astro documentation](https://docs.astro.build) or jump into our [TinaCMS Discord server](https://discord.gg/cG2UNREu).

@@ -1,6 +1,7 @@
 import { defineConfig } from "tinacms";
 import IconComponent from "./components/IconComponent";
 import { PiCoinsBold } from "react-icons/pi";
+import { installDarkMode } from "./darkMode";
 
 // Helper: Block styling fields
 const blockStylingFields = {
@@ -99,7 +100,10 @@ export default defineConfig({
     publicFolder: "public",
   },
 
+  // Runs in the admin page: follow the OS light/dark setting (see darkMode.ts).
+  // Installed first so it catches editor-styles.css as it loads.
   cmsCallback: (cms) => {
+    installDarkMode();
     if (!document.getElementById("tina-custom-styles-link")) {
       const link = document.createElement("link");
       link.id = "tina-custom-styles-link";
