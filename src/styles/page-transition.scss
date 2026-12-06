@@ -9,8 +9,9 @@
                              revealing the new page's video underneath.
    - page-bg                 The content area's background. Fades out faster
                              than the content.
-   - page                    The content (<main>). Old: zooms in, blurs, fades
-                             away. New: zooms out from blur to clarity.
+   - page                    The content (<main>). Old: grows, blurs, fades
+                             away. New: grows from smaller, blur to clarity.
+                             The zoom runs slower than the fade and blur.
    - site-footer             Slides up or down to its new position.
    - site-header             Stays put.
 
@@ -26,13 +27,15 @@
   --vt-video-cut: var(--vt-exit); /* old video vanishes */
   --vt-enter: 1.2s; /* new content comes into focus */
   --vt-enter-delay: 0.3s;
+  /* The content's zoom runs longer (slower) than its fade and blur. */
+  --vt-zoom-exit-time: 1.4s;
+  --vt-zoom-enter-time: 1.6s;
   --vt-footer: 0.8s;
 
-  /* Above 1 = larger than normal. Exit grows 1 → 1.08 ("zooms in").
-     Enter shrinks 1.08 → 1 ("zooms out"). To have the new content
-     come from behind instead, set --vt-zoom-enter below 1 (e.g. 0.92). */
+  /* Scale relative to normal size. Exit grows 1 → 1.08, toward the viewer.
+     Enter grows 0.92 → 1, coming forward from behind. */
   --vt-zoom-exit: 1.08;
-  --vt-zoom-enter: 1.08;
+  --vt-zoom-enter: 0.92;
   --vt-blur: 12px;
 
   --vt-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo out */
@@ -130,12 +133,16 @@ main {
 :root::view-transition-old(page-old) {
   /* Zoom around the middle of the screen, not the middle of the page. */
   transform-origin: 50% var(--vt-origin-y, 50vh);
-  animation: vt-page-out var(--vt-exit) linear both;
+  animation:
+    vt-page-out var(--vt-exit) linear both,
+    vt-zoom-out var(--vt-zoom-exit-time) linear both;
 }
 
 :root::view-transition-new(page) {
   transform-origin: 50% 50vh;
-  animation: vt-page-in var(--vt-enter) var(--vt-ease-out) var(--vt-enter-delay) both;
+  animation:
+    vt-page-in var(--vt-enter) var(--vt-ease-out) var(--vt-enter-delay) both,
+    vt-zoom-in var(--vt-zoom-enter-time) var(--vt-ease-out) var(--vt-enter-delay) both;
 }
 
 /* ── Footer: slides to its new position ── */
@@ -174,7 +181,6 @@ main {
   to {
     opacity: 0;
     filter: blur(var(--vt-blur));
-    transform: scale(var(--vt-zoom-exit));
   }
 }
 
@@ -182,8 +188,15 @@ main {
   from {
     opacity: 0;
     filter: blur(var(--vt-blur));
-    transform: scale(var(--vt-zoom-enter));
   }
+}
+
+@keyframes vt-zoom-out {
+  to { transform: scale(var(--vt-zoom-exit)); }
+}
+
+@keyframes vt-zoom-in {
+  from { transform: scale(var(--vt-zoom-enter)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
