@@ -123,7 +123,7 @@ const focusFields = [
 
 // Block icons, shown before each block's name in the admin. Change them here.
 const BLOCK_ICONS = {
-  hero: "⊑⊒",
+  hero: "⬒",
   text: "☰",
   textDouble: "☰☰",
   textImage: "☐☰",
@@ -132,7 +132,7 @@ const BLOCK_ICONS = {
   youtube: "▶",
   features: "⊟⊟",
   quote: "“”",
-  cta: "☎!",
+  cta: "☞",
   faq: "⊕",
   html: "‹›",
   styledText: "[]",
