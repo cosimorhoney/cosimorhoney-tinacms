@@ -51,6 +51,8 @@ const today = new Date();
 </footer>
 
 <script>
+  import { initSliders } from "../scripts/slider";
+
   function initSlideshows() {
     const slideshows = document.querySelectorAll('.gallery.slideshow');
     
@@ -96,6 +98,7 @@ const today = new Date();
   function init() {
     initSlideshows();
     initSlidetexts();
+    initSliders();
   }
 
   document.addEventListener('DOMContentLoaded', init);

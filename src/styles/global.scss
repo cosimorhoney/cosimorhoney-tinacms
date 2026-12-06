@@ -623,6 +623,122 @@ a.button.icon-only:hover {
   aspect-ratio: 16 / 9;
 }
 
+/* ─── Slider ────────────────────────────────────────────── */
+/* JS (src/scripts/slider.ts) only sets --slide; the move is this transition. */
+
+.slider {
+  --slider-ease: cubic-bezier(0.87, 0, 0.13, 1); /* expo in-out */
+  --slider-speed: 0.8s;
+  position: relative;
+}
+
+.slider-viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.slider-track {
+  display: flex;
+  transform: translateX(calc(var(--slide, 0) * -100%));
+  transition: transform var(--slider-speed) var(--slider-ease);
+}
+
+.slider-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  justify-content: center; /* shorter slides sit mid-height */
+  min-width: 0;
+  > * {
+    flex: none;
+  }
+}
+
+/* Image slides fill the slide's height (set by the tallest slide), cropped
+   around the image's focus point. */
+.slider-slide > .image-block {
+  &,
+  figure,
+  figure > a {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  img {
+    flex: 1 1 auto;
+    min-height: 0;
+    object-fit: cover;
+  }
+}
+
+.slider-arrow {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  justify-content: center;
+  align-items: center;
+  translate: 0 -50%;
+  opacity: 0.8;
+  cursor: pointer;
+  border: 0;
+  background: rgb(17 12 9 / 0.6);
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.slider-prev {
+  left: 0;
+}
+
+.slider-next {
+  right: 0;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.slider-dot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  min-width: 24px;
+  height: 24px;
+  &::before {
+    background: var(--color-text);
+    width: 8px;
+    height: 8px;
+    content: "";
+    opacity: 0.4;
+    transition: width var(--slider-speed) var(--slider-ease);
+  }
+  &[aria-current="true"]::before {
+    opacity: 1;
+    width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-track,
+  .slider-dot::before {
+    transition: none;
+  }
+}
+
 /* ─── Utils ───────────────────────────────────────────────── */
 
 .sr-only {

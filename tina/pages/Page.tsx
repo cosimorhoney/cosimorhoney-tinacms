@@ -14,6 +14,7 @@ import HtmlBlock from "../components/blocks/HtmlBlock";
 import StyledTextBlock from "../components/blocks/StyledTextBlock";
 import ImageBlock from "../components/blocks/ImageBlock";
 import YouTubeBlock from "../components/blocks/YouTubeBlock";
+import SliderBlock from "../components/blocks/SliderBlock";
 
 type Props = {
   variables: PageQueryVariables;
@@ -57,6 +58,7 @@ const BLOCKS: Record<string, React.ComponentType<any>> = {
   cta: CtaBlock,
   html: HtmlBlock,
   styledText: StyledTextBlock,
+  slider: SliderBlock,
 };
 
 // "PageBlocksTextDouble" and slide types like "PageBlocksSliderSlidesTextDouble" → "textDouble"

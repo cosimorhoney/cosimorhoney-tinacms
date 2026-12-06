@@ -136,6 +136,63 @@ const withGroupMark = (template) => ({
   },
 });
 
+// A block used as a slide: same fields, minus section styling (the slider has its own).
+const asSlide = (template) => ({
+  ...template,
+  fields: template.fields.filter((field) => field.name !== "section"),
+});
+
+// Slider: each slide is any other block.
+const sliderTemplate = (slideTemplates) => ({
+  name: "slider",
+  label: "◧◨  Slider",
+  ui: {
+    itemProps: (item) => {
+      const count = item?.slides?.length ?? 0;
+      return { label: `◧◨  Slider (${count} slide${count === 1 ? "" : "s"})` };
+    },
+  },
+  fields: [
+    {
+      type: "object",
+      list: true,
+      name: "slides",
+      label: "Slides",
+      ui: { visualSelector: true },
+      templates: slideTemplates,
+    },
+    {
+      type: "boolean",
+      name: "autoplay",
+      label: "Auto-advance",
+      description:
+        "Off: visitors move through slides themselves. On: slides advance on a timer, which pauses on hover if buttons or dots are on.",
+    },
+    {
+      type: "number",
+      name: "duration",
+      label: "Seconds per Slide",
+      description: "Auto-advance only. Default is 5.",
+    },
+    {
+      type: "boolean",
+      name: "arrows",
+      label: "Previous/Next Buttons",
+    },
+    {
+      type: "boolean",
+      name: "dots",
+      label: "Dots",
+    },
+    blockStylingFields,
+    sectionStylingFields,
+  ],
+});
+
+// All page blocks, plus a Slider that can hold any of them.
+const pageTemplates = (templates) =>
+  [...templates, sliderTemplate(templates.map(asSlide))].map(withGroupMark);
+
 // Your TinaCMS schema configuration
 export default defineConfig({
   branch: process.env.TINA_BRANCH || "main",
@@ -232,7 +289,7 @@ export default defineConfig({
               visualSelector: true,
               defaultItem: [],
             },
-            templates: [
+            templates: pageTemplates([
               // Hero Block
               {
                 name: "hero",
@@ -813,7 +870,7 @@ export default defineConfig({
                   sectionStylingFields,
                 ],
               },
-            ].map(withGroupMark),
+            ]),
           },
         ],
       },
