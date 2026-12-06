@@ -170,7 +170,17 @@ main {
   z-index: 0;
 }
 
-main:before {
+/* The content area's background, a real element (rendered first in <main>)
+   rather than pseudo-elements so the page transition can fade it separately. */
+.page-bg {
+  position: absolute;
+  grid-column: auto; /* span all of <main>, not just the content column */
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-bg::before {
   inset: clamp(386px, 53vw, 53vw) 0 0;
   background: var(--color-app)
     linear-gradient(
@@ -182,15 +192,14 @@ main:before {
     no-repeat;
 }
 
-main:after,
-main:before {
+.page-bg::after,
+.page-bg::before {
   position: absolute;
-  z-index: 5;
   pointer-events: none;
   content: "";
 }
 
-main:after {
+.page-bg::after {
   inset: 0;
   background: transparent
     linear-gradient(
@@ -251,8 +260,16 @@ section.section-wrapper.max-width-full {
   object-position: center;
 }
 
-.section-wrapper:has(.hero)::after {
+/* The dark fade at the bottom of the hero video. A real element (rendered
+   after the video) so it can travel with the video in the page transition. */
+.background-fade {
+  display: none;
+}
+
+.section-wrapper:has(.hero) > .background-fade {
+  display: block;
   position: absolute;
+  grid-column: auto; /* span all of <main>, not just the content column */
   top: 0;
   right: 0;
   bottom: 0;

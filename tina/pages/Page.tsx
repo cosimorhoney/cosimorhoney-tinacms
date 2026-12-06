@@ -99,6 +99,7 @@ const TinaPage = (props: Props) => {
   if (!page.blocks || page.blocks.length === 0) {
     return (
       <main>
+        <div className="page-bg" aria-hidden="true" />
         <div data-tina-field={tinaField(page, "body")}>
           <TinaMarkdown content={page.body} />
         </div>
@@ -111,6 +112,7 @@ const TinaPage = (props: Props) => {
 
   return (
     <main>
+      <div className="page-bg" aria-hidden="true" />
       {blockGroups.map((group, groupIndex) => {
         // Single block - still apply section styling if it exists
         if (group.length === 1) {
@@ -181,6 +183,9 @@ const TinaPage = (props: Props) => {
                   <source src={section.backgroundVideoUrl} type="video/mp4" />
                 </video>
               )}
+              {section.backgroundVideoUrl && (
+                <div className="background-fade" aria-hidden="true" />
+              )}
               {renderBlock(block, groupIndex, true)}
             </section>
           );
@@ -234,6 +239,9 @@ const TinaPage = (props: Props) => {
               >
                 <source src={section.backgroundVideoUrl} type="video/mp4" />
               </video>
+            )}
+            {section.backgroundVideoUrl && (
+              <div className="background-fade" aria-hidden="true" />
             )}
             {group.map((block, blockIndex) =>
               renderBlock(block, `${groupIndex}-${blockIndex}`, true),
