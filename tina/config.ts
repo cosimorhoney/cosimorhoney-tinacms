@@ -2,6 +2,8 @@ import { defineConfig } from "tinacms";
 import IconComponent from "./components/IconComponent";
 import { PiCoinsBold } from "react-icons/pi";
 import { installDarkMode } from "./darkMode";
+import { createElement, Fragment } from "react";
+import { blockLabel } from "./components/BlockLabel";
 import { buttonsField, linkFields } from "./fields";
 import { youtubeId } from "./utils/youtube";
 
@@ -119,6 +121,30 @@ const focusFields = [
   },
 ];
 
+// Block icons, shown before each block's name in the admin. Change them here.
+const BLOCK_ICONS = {
+  hero: "⊑⊒",
+  text: "☰",
+  textDouble: "☰☰",
+  textImage: "☐☰",
+  gallery: "❏❏",
+  image: "▣",
+  youtube: "▶",
+  features: "⊟⊟",
+  quote: "“”",
+  cta: "☎!",
+  faq: "⊕",
+  html: "‹›",
+  styledText: "[]",
+  slider: "◧◨",
+};
+
+// Block picker labels are plain text, so these get an even gap (en space) instead of a column.
+const templateLabel = (name, text) => `${BLOCK_ICONS[name]} ${text}`;
+
+// Page Sections list labels: icon in a fixed column, so the text aligns (see BlockLabel.tsx).
+const itemLabel = (name, text?) => blockLabel(BLOCK_ICONS[name], text);
+
 // Marks blocks that have "Group with Next Block" on, in the Page Sections list.
 const GROUP_MARK = "  ⤵";
 const withGroupMark = (template) => ({
@@ -130,7 +156,9 @@ const withGroupMark = (template) => ({
       const label = props.label ?? template.label;
       return {
         ...props,
-        label: item?.section?.groupWithNext ? `${label}${GROUP_MARK}` : label,
+        label: item?.section?.groupWithNext
+          ? createElement(Fragment, null, label, GROUP_MARK)
+          : label,
       };
     },
   },
@@ -145,11 +173,13 @@ const asSlide = (template) => ({
 // Slider: each slide is any other block.
 const sliderTemplate = (slideTemplates) => ({
   name: "slider",
-  label: "◧◨  Slider",
+  label: templateLabel("slider", "Slider"),
   ui: {
     itemProps: (item) => {
       const count = item?.slides?.length ?? 0;
-      return { label: `◧◨  Slider (${count} slide${count === 1 ? "" : "s"})` };
+      return {
+        label: itemLabel("slider", `Slider (${count} slide${count === 1 ? "" : "s"})`),
+      };
     },
   },
   fields: [
@@ -293,11 +323,11 @@ export default defineConfig({
               // Hero Block
               {
                 name: "hero",
-                label: "⊑⊒  Hero",
+                label: templateLabel("hero", "Hero"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.headline ? `⊑⊒  ${item.headline}` : "⊑⊒",
+                      label: itemLabel("hero", item?.headline),
                     };
                   },
                 },
@@ -333,11 +363,11 @@ export default defineConfig({
               // Text Block
               {
                 name: "text",
-                label: "☰   Text",
+                label: templateLabel("text", "Text"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.heading ? `☰   ${item.heading}` : `☰`,
+                      label: itemLabel("text", item?.heading),
                     };
                   },
                 },
@@ -366,11 +396,11 @@ export default defineConfig({
               // Text Double Block
               {
                 name: "textDouble",
-                label: "☰☰  Text / Text",
+                label: templateLabel("textDouble", "Text / Text"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.heading ? `☰☰  ${item.heading}` : `☰☰`,
+                      label: itemLabel("textDouble", item?.heading),
                     };
                   },
                 },
@@ -404,11 +434,11 @@ export default defineConfig({
               // Text/Image Block
               {
                 name: "textImage",
-                label: "☐☰  Text/Image",
+                label: templateLabel("textImage", "Text/Image"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.heading ? `☐☰  ${item.heading}` : `☐☰`,
+                      label: itemLabel("textImage", item?.heading),
                     };
                   },
                 },
@@ -446,11 +476,11 @@ export default defineConfig({
               // Image Gallery Block
               {
                 name: "gallery",
-                label: "❏❏  Gallery",
+                label: templateLabel("gallery", "Gallery"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.heading ? `❏❏  ${item.heading}` : "❏❏",
+                      label: itemLabel("gallery", item?.heading),
                     };
                   },
                 },
@@ -554,12 +584,12 @@ export default defineConfig({
               // Image Block
               {
                 name: "image",
-                label: "▣   Image",
+                label: templateLabel("image", "Image"),
                 ui: {
                   itemProps: (item) => {
                     const name =
                       item?.alt || item?.caption || item?.src?.split("/").pop();
-                    return { label: name ? `▣   ${name}` : "▣" };
+                    return { label: itemLabel("image", name) };
                   },
                 },
                 fields: [
@@ -591,11 +621,11 @@ export default defineConfig({
               // YouTube Block
               {
                 name: "youtube",
-                label: "▶   YouTube",
+                label: templateLabel("youtube", "YouTube"),
                 ui: {
                   itemProps: (item) => {
                     const name = item?.title || youtubeId(item?.video);
-                    return { label: name ? `▶   ${name}` : "▶" };
+                    return { label: itemLabel("youtube", name) };
                   },
                 },
                 fields: [
@@ -642,11 +672,11 @@ export default defineConfig({
               // Features Block
               {
                 name: "features",
-                label: "⊟⊟  Features",
+                label: templateLabel("features", "Features"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.heading ? `⊟⊟  ${item.heading}` : "⊟⊟",
+                      label: itemLabel("features", item?.heading),
                     };
                   },
                 },
@@ -702,11 +732,11 @@ export default defineConfig({
               // Quote Block
               {
                 name: "quote",
-                label: "“”   Quote",
+                label: templateLabel("quote", "Quote"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.author ? `“”   ${item.author}` : "“”",
+                      label: itemLabel("quote", item?.author),
                     };
                   },
                 },
@@ -741,11 +771,11 @@ export default defineConfig({
               // Call to Action Block
               {
                 name: "cta",
-                label: "☎!   Call to Action",
+                label: templateLabel("cta", "Call to Action"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.heading ? `☎!   ${item.heading}` : "☎!",
+                      label: itemLabel("cta", item?.heading),
                     };
                   },
                 },
@@ -776,11 +806,11 @@ export default defineConfig({
               // FAQ Block
               {
                 name: "faq",
-                label: "⊕   FAQ",
+                label: templateLabel("faq", "FAQ"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.heading ? `⊕   ${item.heading}` : `⊕`,
+                      label: itemLabel("faq", item?.heading),
                     };
                   },
                 },
@@ -829,11 +859,11 @@ export default defineConfig({
               // Custom HTML Block
               {
                 name: "html",
-                label: "‹›   HTML",
+                label: templateLabel("html", "HTML"),
                 ui: {
                   itemProps: (item) => {
                     return {
-                      label: item?.label ? `‹›   ${item.label}` : "‹›",
+                      label: itemLabel("html", item?.label),
                     };
                   },
                 },
@@ -862,12 +892,14 @@ export default defineConfig({
               // StyledText
               {
                 name: "styledText",
-                label: "[]   Styled Text",
+                label: templateLabel("styledText", "Styled Text"),
                 ui: {
                   itemProps: (item) => {
                     // Show first 50 chars in the list
-                    const preview = item?.text?.substring(0, 50) || "[]";
-                    return { label: `[]   ${preview}...` };
+                    const preview = item?.text
+                      ? `${item.text.substring(0, 50)}…`
+                      : undefined;
+                    return { label: itemLabel("styledText", preview) };
                   },
                 },
                 fields: [
