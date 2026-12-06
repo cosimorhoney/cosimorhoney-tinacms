@@ -90,6 +90,23 @@ const sectionStylingFields = {
   ],
 };
 
+// Marks blocks that have "Group with Next Block" on, in the Page Sections list.
+const GROUP_MARK = "  ⤵";
+const withGroupMark = (template) => ({
+  ...template,
+  ui: {
+    ...template.ui,
+    itemProps: (item) => {
+      const props = template.ui?.itemProps?.(item) ?? {};
+      const label = props.label ?? template.label;
+      return {
+        ...props,
+        label: item?.section?.groupWithNext ? `${label}${GROUP_MARK}` : label,
+      };
+    },
+  },
+});
+
 // Your TinaCMS schema configuration
 export default defineConfig({
   branch: process.env.TINA_BRANCH || "main",
@@ -695,7 +712,7 @@ export default defineConfig({
                   sectionStylingFields,
                 ],
               },
-            ],
+            ].map(withGroupMark),
           },
         ],
       },
