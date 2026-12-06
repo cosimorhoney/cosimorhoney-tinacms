@@ -2,7 +2,8 @@ import { defineConfig } from "tinacms";
 import IconComponent from "./components/IconComponent";
 import { PiCoinsBold } from "react-icons/pi";
 import { installDarkMode } from "./darkMode";
-import { buttonsField } from "./fields";
+import { buttonsField, linkFields } from "./fields";
+import { youtubeId } from "./utils/youtube";
 
 // Helper: Block styling fields
 const blockStylingFields = {
@@ -89,6 +90,34 @@ const sectionStylingFields = {
     },
   ],
 };
+
+// Focus point fields, for images that get cropped to fit their box
+const focusFields = [
+  {
+    type: "number",
+    name: "focusX",
+    label: "Focus Point X (%)",
+    description: "Horizontal focus point (0-100%). Default is 50%.",
+    ui: {
+      component: "number",
+      step: 1,
+      parse: (val) => Number(val),
+      format: (val) => (val === null || val === undefined ? 50 : val),
+    },
+  },
+  {
+    type: "number",
+    name: "focusY",
+    label: "Focus Point Y (%)",
+    description: "Vertical focus point (0-100%). Default is 50%.",
+    ui: {
+      component: "number",
+      step: 1,
+      parse: (val) => Number(val),
+      format: (val) => (val === null || val === undefined ? 50 : val),
+    },
+  },
+];
 
 // Marks blocks that have "Group with Next Block" on, in the Page Sections list.
 const GROUP_MARK = "  ⤵";
@@ -460,6 +489,78 @@ export default defineConfig({
                         },
                       },
                     ],
+                  },
+                  blockStylingFields,
+                  sectionStylingFields,
+                ],
+              },
+              // Image Block
+              {
+                name: "image",
+                label: "▣   Image",
+                ui: {
+                  itemProps: (item) => {
+                    const name =
+                      item?.alt || item?.caption || item?.src?.split("/").pop();
+                    return { label: name ? `▣   ${name}` : "▣" };
+                  },
+                },
+                fields: [
+                  {
+                    type: "image",
+                    name: "src",
+                    label: "Image",
+                  },
+                  {
+                    type: "string",
+                    name: "alt",
+                    label: "Alt Text",
+                    description: "Describe the image for screen readers.",
+                  },
+                  {
+                    type: "string",
+                    name: "caption",
+                    label: "Caption",
+                  },
+                  ...linkFields("Link URL (optional)"),
+                  ...focusFields.map((field) => ({
+                    ...field,
+                    description: `${field.description} Used where the image is cropped to fit, e.g. in a slider.`,
+                  })),
+                  blockStylingFields,
+                  sectionStylingFields,
+                ],
+              },
+              // YouTube Block
+              {
+                name: "youtube",
+                label: "▶   YouTube",
+                ui: {
+                  itemProps: (item) => {
+                    const name = item?.title || youtubeId(item?.video);
+                    return { label: name ? `▶   ${name}` : "▶" };
+                  },
+                },
+                fields: [
+                  {
+                    type: "string",
+                    name: "video",
+                    label: "YouTube Video",
+                    description:
+                      "Paste the video's link (from the address bar or Share) or just its ID.",
+                    ui: {
+                      validate: (value) =>
+                        value && !youtubeId(value)
+                          ? "That doesn't look like a YouTube link or video ID."
+                          : undefined,
+                    },
+                  },
+                  {
+                    type: "string",
+                    name: "title",
+                    label: "Title (optional)",
+                    description:
+                      "Read by screen readers, and shown in this list.",
                   },
                   blockStylingFields,
                   sectionStylingFields,

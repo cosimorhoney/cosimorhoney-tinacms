@@ -12,6 +12,8 @@ import QuoteBlock from "../components/blocks/QuoteBlock";
 import CtaBlock from "../components/blocks/CtaBlock";
 import HtmlBlock from "../components/blocks/HtmlBlock";
 import StyledTextBlock from "../components/blocks/StyledTextBlock";
+import ImageBlock from "../components/blocks/ImageBlock";
+import YouTubeBlock from "../components/blocks/YouTubeBlock";
 
 type Props = {
   variables: PageQueryVariables;
@@ -40,141 +42,47 @@ function groupBlocks(blocks: any[]) {
   return groups;
 }
 
-// Helper function to render a single block
-function renderBlock(block: any, index: number, isGrouped = false) {
-  // Hero Block
-  if (block.__typename === "PageBlocksHero") {
-    return (
-      <HeroBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
+// Block components by template name (the `name` in tina/config.ts).
+const BLOCKS: Record<string, React.ComponentType<any>> = {
+  hero: HeroBlock,
+  text: TextBlock,
+  textDouble: TextDoubleBlock,
+  textImage: TextImageBlock,
+  gallery: GalleryBlock,
+  image: ImageBlock,
+  youtube: YouTubeBlock,
+  faq: FAQBlock,
+  features: FeaturesBlock,
+  quote: QuoteBlock,
+  cta: CtaBlock,
+  html: HtmlBlock,
+  styledText: StyledTextBlock,
+};
 
-  // Text Block
-  if (block.__typename === "PageBlocksText") {
-    return (
-      <TextBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
+// "PageBlocksTextDouble" and slide types like "PageBlocksSliderSlidesTextDouble" → "textDouble"
+function templateName(typename: string = "") {
+  const name = typename.replace(/^PageBlocks(SliderSlides)?/, "");
+  return name.charAt(0).toLowerCase() + name.slice(1);
+}
 
-  // Two Column Block
-  if (block.__typename === "PageBlocksTextDouble") {
-    return (
-      <TextDoubleBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  // Two Column Block
-  if (block.__typename === "PageBlocksTextImage") {
-    return (
-      <TextImageBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  // Gallery Block
-  if (block.__typename === "PageBlocksGallery") {
-    return (
-      <GalleryBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  // FAQs Block
-  if (block.__typename === "PageBlocksFaq") {
-    return (
-      <FAQBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  // Features Block
-  if (block.__typename === "PageBlocksFeatures") {
-    return (
-      <FeaturesBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  // Quote Block
-  if (block.__typename === "PageBlocksQuote") {
-    return (
-      <QuoteBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  // CTA Block
-  if (block.__typename === "PageBlocksCta") {
-    return (
-      <CtaBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  // Custom HTML Block
-  if (block.__typename === "PageBlocksHtml") {
-    return (
-      <HtmlBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
-
-  if (block.__typename === "PageBlocksStyledText") {
-    return (
-      <StyledTextBlock
-        key={index}
-        block={block}
-        blockKey={index}
-        isGrouped={isGrouped}
-      />
-    );
-  }
+// Helper function to render a single block (also used by the slider for its slides)
+function renderBlock(block: any, index: number | string, isGrouped = false) {
+  const Block = BLOCKS[templateName(block?.__typename)];
 
   // Fallback for unknown block types
-  return <div key={index}>Unknown block type: {block.__typename}</div>;
+  if (!Block) {
+    return <div key={index}>Unknown block type: {block?.__typename}</div>;
+  }
+
+  return (
+    <Block
+      key={index}
+      block={block}
+      blockKey={index}
+      isGrouped={isGrouped}
+      renderBlock={renderBlock}
+    />
+  );
 }
 
 const TinaPage = (props: Props) => {
