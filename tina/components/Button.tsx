@@ -3,7 +3,7 @@ import { tinaField } from "tinacms/dist/react";
 
 /*
   The one button used by every block. Fields come from buttonFields in
-  tina/fields.ts: label, link (optionally to a media file), new tab, optional
+  tina/fields.ts: label, link (optionally to a media file), new tab, download, optional
   icon (shown before the label), icon only, CSS classes.
 */
 
@@ -25,6 +25,7 @@ export function Button({ button }: { button: any }) {
       className={className}
       target={button.newTab ? "_blank" : undefined}
       rel={button.newTab ? "noopener" : undefined}
+      download={button.download ? "" : undefined}
       data-tina-field={tinaField(button, "title")}
     >
       {Icon && <Icon aria-hidden="true" size={iconOnly ? 32 : "1.25em"} />}

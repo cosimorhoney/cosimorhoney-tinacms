@@ -32,6 +32,13 @@ export const buttonFields: TinaField[] = [
   },
   ...linkFields(),
   {
+    type: "boolean",
+    name: "download",
+    label: "Download",
+    description:
+      "Save the file instead of opening it. Works for files on this site (e.g. picked with “Link to media”).",
+  },
+  {
     type: "string",
     name: "icon",
     label: "Icon (optional)",
