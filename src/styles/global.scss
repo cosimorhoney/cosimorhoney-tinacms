@@ -523,13 +523,18 @@ a.button.icon-only {
     content: "";
   }
   &:focus::before,
-  &:hover::before {
+  &:hover::before,
+  &:active::before {
     opacity: 0.7;
   }
 }
 
 .social-links a:hover,
-a.button.icon-only:hover {
+.social-links a:focus,
+.social-links a:active,
+a.button.icon-only:hover,
+a.button.icon-only:focus,
+a.button.icon-only:active {
   opacity: 1;
 }
 
@@ -585,13 +590,38 @@ a.button.icon-only:hover {
 
 /* ─── Buttons ───────────────────────────────────────────── */
 
-/* Icon first, then label. */
-.button.has-icon {
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+/* Buttons with a label: white outline and text; outline, text and icon glow
+   together on hover/focus/active, like the footer icons. (Icon-only buttons
+   use the footer icon style, above.) */
+a.button:not(.icon-only) {
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.5em; /* icon first, then label */
+  transition: filter 0.3s ease-in-out;
+  border: 1px solid var(--color-text);
+  border-radius: 4px;
+  padding: 0.5em 1em;
+  color: var(--color-text);
+  line-height: 1.2;
+  text-decoration: none;
+  /* Same two-layer shape at rest and on hover, so the glow transitions smoothly. */
+  filter: drop-shadow(0 0 0.2rem rgb(255 255 255 / 0))
+    drop-shadow(0 0 0.8rem rgb(255 255 255 / 0));
   svg {
     flex: none;
+  }
+  &:hover,
+  &:focus,
+  &:active {
+    filter: drop-shadow(0 0 0.2rem rgb(255 255 255 / 0.9))
+      drop-shadow(0 0 0.8rem rgb(255 255 255 / 0.6));
   }
 }
 

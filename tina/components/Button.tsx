@@ -34,11 +34,13 @@ export function Button({ button }: { button: any }) {
 }
 
 export function Buttons({ buttons }: { buttons?: any[] | null }) {
+  const list = buttons?.filter(Boolean) ?? [];
+  if (!list.length) return null;
   return (
-    <>
-      {buttons?.map(
-        (button, index) => button && <Button key={index} button={button} />,
-      )}
-    </>
+    <div className="buttons">
+      {list.map((button, index) => (
+        <Button key={index} button={button} />
+      ))}
+    </div>
   );
 }
