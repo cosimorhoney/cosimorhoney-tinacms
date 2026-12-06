@@ -619,6 +619,22 @@ export default defineConfig({
                     description:
                       "Read by screen readers, and shown in this list.",
                   },
+                  {
+                    type: "string",
+                    name: "aspectRatio",
+                    label: "Aspect Ratio",
+                    description:
+                      "Leave blank for 16:9 (or 9:16 for a Shorts link). Tall videos are kept within the screen height.",
+                    options: [
+                      { value: "", label: "Automatic" },
+                      { value: "16/9", label: "16:9 Widescreen" },
+                      { value: "21/9", label: "21:9 Cinematic" },
+                      { value: "4/3", label: "4:3 Classic" },
+                      { value: "1/1", label: "1:1 Square" },
+                      { value: "4/5", label: "4:5 Portrait" },
+                      { value: "9/16", label: "9:16 Vertical (Shorts)" },
+                    ],
+                  },
                   blockStylingFields,
                   sectionStylingFields,
                 ],

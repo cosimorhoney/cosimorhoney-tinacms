@@ -37,6 +37,11 @@ export function youtubeId(input?: string | null): string | null {
   return id && ID.test(id) ? id : null;
 }
 
+/** True for youtube.com/shorts/… links, which are vertical. */
+export function isYouTubeShort(input?: string | null): boolean {
+  return /youtube\.com\/shorts\//i.test(input ?? "");
+}
+
 /** Start time in seconds from t= / start= ("90", "90s", "1m30s", "1h2m3s"). */
 function youtubeStart(input: string): number | null {
   const url = parseUrl(input.trim());

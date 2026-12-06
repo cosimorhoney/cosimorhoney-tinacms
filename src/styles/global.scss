@@ -647,6 +647,7 @@ a.button:not(.icon-only) {
 
 .youtube iframe {
   display: block;
+  margin-inline: auto; /* centres tall videos, which are narrowed */
   border: 0;
   width: 100%;
   height: auto;

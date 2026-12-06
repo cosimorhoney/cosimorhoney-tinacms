@@ -1,5 +1,5 @@
 import { tinaField } from "tinacms/dist/react";
-import { youtubeEmbedUrl } from "../../utils/youtube";
+import { isYouTubeShort, youtubeEmbedUrl } from "../../utils/youtube";
 
 type YouTubeBlockProps = {
   block: any;
@@ -18,6 +18,10 @@ export default function YouTubeBlock({
 
   if (!src) return null;
 
+  // "16/9" etc. Blank = automatic: vertical for Shorts links, otherwise 16:9.
+  const ratio =
+    block.aspectRatio || (isYouTubeShort(block.video) ? "9/16" : "16/9");
+  const [w, h] = ratio.split("/");
 
   return (
     <BlockTag
@@ -28,6 +32,11 @@ export default function YouTubeBlock({
       <iframe
         src={src}
         title={block.title || "YouTube video player"}
+        style={{
+          aspectRatio: `${w} / ${h}`,
+          // Narrows tall videos so they fit within 80% of the screen height.
+          maxWidth: `calc(80vh * ${w} / ${h})`,
+        }}
         loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
