@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "tinacms dev --datalayer-port 9002 -c \"astro dev\"",
+    "dev": "tinacms dev -p 4002 --datalayer-port 9001 -c \"astro dev --port 5432\"",
     "build": "tinacms build && astro build",
     "preview": "astro preview",
     "astro": "astro"
