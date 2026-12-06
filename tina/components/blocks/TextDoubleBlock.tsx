@@ -1,4 +1,5 @@
 import { tinaField } from "tinacms/dist/react";
+import { Buttons } from "../Button";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 
 type TextDoubleBlockProps = {
@@ -41,16 +42,7 @@ export default function TextDoubleBlock({
           <div data-tina-field={tinaField(block, "leftColumn")}>
             <TinaMarkdown content={block.leftColumn} />
           </div>
-          {block.leftButtons?.map((button: any, buttonIndex: number) => (
-            <a
-              key={buttonIndex}
-              href={button.link}
-              className={`button ${button.classes}`}
-              data-tina-field={tinaField(button, "title")}
-            >
-              {button.title}
-            </a>
-          ))}
+          <Buttons buttons={block.leftButtons} />
         </div>
         <div
           className="text-double__right"
@@ -59,16 +51,7 @@ export default function TextDoubleBlock({
           <div data-tina-field={tinaField(block, "rightColumn")}>
             <TinaMarkdown content={block.rightColumn} />
           </div>
-          {block.rightButtons?.map((button: any, buttonIndex: number) => (
-            <a
-              key={buttonIndex}
-              href={button.link}
-              className={`button ${button.classes}`}
-              data-tina-field={tinaField(button, "title")}
-            >
-              {button.title}
-            </a>
-          ))}
+          <Buttons buttons={block.rightButtons} />
         </div>
       </div>
     </BlockTag>

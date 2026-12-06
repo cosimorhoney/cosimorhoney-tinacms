@@ -50,7 +50,18 @@ const IconComponent = wrapFieldsWithMeta((props) => {
 		<div>
 			<div style={{ marginBottom: "1rem" }}>
 				<strong>Selected Icon:</strong>{" "}
-				{iconName ? React.createElement(tb[iconName], { size: 24 }) : "None"}
+				{iconName && tb[iconName]
+					? React.createElement(tb[iconName], { size: 24 })
+					: "None"}
+				{iconName && (
+					<button
+						type="button"
+						onClick={() => props.input.onChange("")}
+						style={{ marginLeft: "12px", textDecoration: "underline" }}
+					>
+						Clear
+					</button>
+				)}
 			</div>
 
 			<div style={{ marginBottom: "1rem" }}>

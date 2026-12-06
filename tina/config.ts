@@ -2,6 +2,7 @@ import { defineConfig } from "tinacms";
 import IconComponent from "./components/IconComponent";
 import { PiCoinsBold } from "react-icons/pi";
 import { installDarkMode } from "./darkMode";
+import { buttonsField } from "./fields";
 
 // Helper: Block styling fields
 const blockStylingFields = {
@@ -221,36 +222,7 @@ export default defineConfig({
                     name: "imageAlt",
                     label: "Image Alt Text",
                   },
-                  {
-                    type: "object",
-                    list: true,
-                    name: "buttons",
-                    label: "Buttons",
-                    ui: {
-                      itemProps: (item) => {
-                        return {
-                          label: item?.title || "Button",
-                        };
-                      },
-                    },
-                    fields: [
-                      {
-                        type: "string",
-                        name: "title",
-                        label: "Label",
-                      },
-                      {
-                        type: "string",
-                        name: "link",
-                        label: "URL",
-                      },
-                      {
-                        type: "string",
-                        name: "classes",
-                        label: "CSS Classes",
-                      },
-                    ],
-                  },
+                  buttonsField(),
                   blockStylingFields,
                   sectionStylingFields,
                 ],
@@ -283,36 +255,7 @@ export default defineConfig({
                     label: "Content",
                     isBody: true,
                   },
-                  {
-                    type: "object",
-                    list: true,
-                    name: "buttons",
-                    label: "Buttons",
-                    ui: {
-                      itemProps: (item) => {
-                        return {
-                          label: item?.title || "Button",
-                        };
-                      },
-                    },
-                    fields: [
-                      {
-                        type: "string",
-                        name: "title",
-                        label: "Label",
-                      },
-                      {
-                        type: "string",
-                        name: "link",
-                        label: "URL",
-                      },
-                      {
-                        type: "string",
-                        name: "classes",
-                        label: "CSS Classes",
-                      },
-                    ],
-                  },
+                  buttonsField(),
                   blockStylingFields,
                   sectionStylingFields,
                 ],
@@ -344,71 +287,13 @@ export default defineConfig({
                     name: "leftColumn",
                     label: "Left Column",
                   },
-                  {
-                    type: "object",
-                    list: true,
-                    name: "leftButtons",
-                    label: "Left Column Buttons",
-                    ui: {
-                      itemProps: (item) => {
-                        return {
-                          label: item?.title || "Button",
-                        };
-                      },
-                    },
-                    fields: [
-                      {
-                        type: "string",
-                        name: "title",
-                        label: "Label",
-                      },
-                      {
-                        type: "string",
-                        name: "link",
-                        label: "URL",
-                      },
-                      {
-                        type: "string",
-                        name: "classes",
-                        label: "CSS Classes",
-                      },
-                    ],
-                  },
+                  buttonsField("leftButtons", "Left Column Buttons"),
                   {
                     type: "rich-text",
                     name: "rightColumn",
                     label: "Right Column",
                   },
-                  {
-                    type: "object",
-                    list: true,
-                    name: "rightButtons",
-                    label: "Right Column Buttons",
-                    ui: {
-                      itemProps: (item) => {
-                        return {
-                          label: item?.title || "Button",
-                        };
-                      },
-                    },
-                    fields: [
-                      {
-                        type: "string",
-                        name: "title",
-                        label: "Label",
-                      },
-                      {
-                        type: "string",
-                        name: "link",
-                        label: "URL",
-                      },
-                      {
-                        type: "string",
-                        name: "classes",
-                        label: "CSS Classes",
-                      },
-                    ],
-                  },
+                  buttonsField("rightButtons", "Right Column Buttons"),
                   blockStylingFields,
                   sectionStylingFields,
                 ],
@@ -450,36 +335,7 @@ export default defineConfig({
                     name: "body",
                     label: "Right Column",
                   },
-                  {
-                    type: "object",
-                    list: true,
-                    name: "buttons",
-                    label: "Buttons",
-                    ui: {
-                      itemProps: (item) => {
-                        return {
-                          label: item?.title || "Button",
-                        };
-                      },
-                    },
-                    fields: [
-                      {
-                        type: "string",
-                        name: "title",
-                        label: "Label",
-                      },
-                      {
-                        type: "string",
-                        name: "link",
-                        label: "URL",
-                      },
-                      {
-                        type: "string",
-                        name: "classes",
-                        label: "CSS Classes",
-                      },
-                    ],
-                  },
+                  buttonsField(),
                   blockStylingFields,
                   sectionStylingFields,
                 ],
@@ -721,36 +577,7 @@ export default defineConfig({
                       component: "textarea",
                     },
                   },
-                  {
-                    type: "object",
-                    list: true,
-                    name: "buttons",
-                    label: "Buttons",
-                    ui: {
-                      itemProps: (item) => {
-                        return {
-                          label: item?.title || "Button",
-                        };
-                      },
-                    },
-                    fields: [
-                      {
-                        type: "string",
-                        name: "title",
-                        label: "Label",
-                      },
-                      {
-                        type: "string",
-                        name: "link",
-                        label: "URL",
-                      },
-                      {
-                        type: "string",
-                        name: "classes",
-                        label: "CSS Classes",
-                      },
-                    ],
-                  },
+                  buttonsField(),
                   blockStylingFields,
                   sectionStylingFields,
                 ],

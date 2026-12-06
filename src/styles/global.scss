@@ -502,8 +502,10 @@ footer {
   gap: 16px;
 }
 
-.social-links a {
-  display: flex;
+/* Icon-only buttons share the footer's social-link look. */
+.social-links a,
+a.button.icon-only {
+  display: inline-flex;
   position: relative;
   opacity: 0.8;
   transition: all 0.3s ease-in-out;
@@ -526,7 +528,8 @@ footer {
   }
 }
 
-.social-links a:hover {
+.social-links a:hover,
+a.button.icon-only:hover {
   opacity: 1;
 }
 
@@ -578,6 +581,18 @@ footer {
 .credit a:hover {
   opacity: 1;
   color: var(--color-link-hover);
+}
+
+/* ─── Buttons ───────────────────────────────────────────── */
+
+/* Icon first, then label. */
+.button.has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  svg {
+    flex: none;
+  }
 }
 
 /* ─── Utils ───────────────────────────────────────────────── */

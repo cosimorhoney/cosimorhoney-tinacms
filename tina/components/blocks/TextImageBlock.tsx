@@ -1,4 +1,5 @@
 import { tinaField } from "tinacms/dist/react";
+import { Buttons } from "../Button";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 
 type TextImageBlockProps = {
@@ -53,16 +54,7 @@ export default function TextImageBlock({
           <div data-tina-field={tinaField(block, "body")}>
             <TinaMarkdown content={block.body} />
           </div>
-          {block.buttons?.map((button: any, buttonIndex: number) => (
-            <a
-              key={buttonIndex}
-              href={button.link}
-              className={`button ${button.classes}`}
-              data-tina-field={tinaField(button, "title")}
-            >
-              {button.title}
-            </a>
-          ))}
+          <Buttons buttons={block.buttons} />
         </div>
       </div>
     </BlockTag>

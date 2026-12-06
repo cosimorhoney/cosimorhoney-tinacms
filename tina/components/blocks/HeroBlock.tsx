@@ -1,4 +1,5 @@
 import { tinaField } from "tinacms/dist/react";
+import { Buttons } from "../Button";
 
 type HeroBlockProps = {
   block: any;
@@ -34,16 +35,7 @@ export default function HeroBlock({
         {block.tagline && (
           <p data-tina-field={tinaField(block, "tagline")}>{block.tagline}</p>
         )}
-        {block.buttons?.map((button: any, buttonIndex: number) => (
-          <a
-            key={buttonIndex}
-            href={button.link}
-            className={`button ${button.classes}`}
-            data-tina-field={tinaField(button, "title")}
-          >
-            {button.title}
-          </a>
-        ))}
+        <Buttons buttons={block.buttons} />
       </div>
     </BlockTag>
   );
