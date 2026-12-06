@@ -28,6 +28,14 @@
   }
 }
 
+/* Reserve the scrollbar's space on every page, so short pages (no scrollbar)
+   and long pages are the same width. Otherwise content shifts sideways when
+   moving between them, and the footer's text stretches as it slides during
+   the page transition. Only matters where scrollbars are always visible. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   position: relative;
   margin: 0;
