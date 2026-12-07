@@ -8,6 +8,20 @@
   around what the visitor was looking at, even when scrolled down.
 */
 
+/*
+  Keeps the Simo font loaded across page changes. Its @font-face lives in a
+  stylesheet that the page swap can replace, and a replaced @font-face has to
+  load again, so headings briefly showed without it while the new page was
+  captured (most visible in the footer). A font added here belongs to the
+  document instead, survives the swap and, being added last, is the one used.
+*/
+const simo = new FontFace(
+  "Simo",
+  'local("Simo"), url("/uploads/fonts/simo.ttf") format("truetype")',
+);
+document.fonts.add(simo);
+simo.load().catch(() => {}); // the CSS @font-face still covers a failure
+
 const LAYERS = ["page", "page-bg", "hero-video", "hero-fade"];
 let originY = "";
 
