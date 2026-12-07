@@ -1,0 +1,225 @@
+/* ─── Page transition ───────────────────────────────────────
+   Astro's <ClientRouter /> (in BaseHead) runs every page change as a native
+   view transition. Each layer below gets its own name, so it can move on its
+   own instead of with the whole page:
+
+   - hero-video, hero-fade   The fixed background video and its dark fade.
+                             No animation: the old ones stay on top until the
+                             old content has gone, then vanish at once,
+                             revealing the new page's video underneath.
+   - page-bg                 The content area's background. Fades out faster
+                             than the content.
+   - page                    The content (<main>). Old: grows, blurs, fades
+                             away. New: grows from smaller, blur to clarity.
+                             The zoom runs slower than the fade and blur.
+   - site-footer             Slides up or down to its new position.
+   - site-header             Stays put.
+
+   The exiting elements are renamed "<name>-old" just before the transition
+   starts (src/scripts/pageTransition.ts), so old and new never pair up and
+   morph into each other. The old page's video stays where it was while the
+   new one is already in place underneath.
+*/
+
+:root {
+  --vt-exit: 0.7s; /* old content zooms, blurs and fades away */
+  --vt-bg-exit: 0.25s; /* old content background fades away */
+  --vt-video-cut: var(--vt-exit); /* old video vanishes */
+  --vt-enter: 1.2s; /* new content comes into focus */
+  --vt-enter-delay: 0.3s;
+  /* The content's zoom runs longer (slower) than its fade and blur. */
+  --vt-zoom-exit-time: 1.4s;
+  --vt-zoom-enter-time: 1.6s;
+  --vt-footer: 0.8s;
+
+  /* Scale relative to normal size. Exit grows 1 → 1.08, toward the viewer.
+     Enter grows 0.92 → 1, coming forward from behind. */
+  --vt-zoom-exit: 1.08;
+  --vt-zoom-enter: 0.92;
+  --vt-blur: 12px;
+
+  --vt-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo out */
+  --vt-ease-in-out: cubic-bezier(0.87, 0, 0.13, 1); /* expo in-out */
+}
+
+/* ── Names ── */
+
+body > header {
+  view-transition-name: site-header;
+}
+
+.footer {
+  view-transition-name: site-footer;
+}
+
+main {
+  view-transition-name: page;
+}
+
+.page-bg {
+  view-transition-name: page-bg;
+}
+
+.section-wrapper:has(.hero) > .background-video {
+  view-transition-name: hero-video;
+}
+
+.section-wrapper:has(.hero) > .background-fade {
+  view-transition-name: hero-fade;
+}
+
+/* A name may only be used once per page, or the browser skips the
+   transition, so only the first hero video (and its fade) gets one. Any later
+   ones sit underneath it anyway. */
+.section-wrapper:has(.hero):has(> .background-video)
+  ~ .section-wrapper
+  > :is(.background-video, .background-fade) {
+  view-transition-name: none;
+}
+
+/* ── Stacking, bottom to top ── */
+
+:root::view-transition-group(root) { z-index: 1; }
+:root::view-transition-group(page-bg) { z-index: 2; }
+:root::view-transition-group(hero-video) { z-index: 3; }
+:root::view-transition-group(hero-fade) { z-index: 4; }
+:root::view-transition-group(page-bg-old) { z-index: 5; }
+:root::view-transition-group(hero-video-old) { z-index: 6; }
+:root::view-transition-group(hero-fade-old) { z-index: 7; }
+:root::view-transition-group(page-old) { z-index: 8; }
+:root::view-transition-group(page) { z-index: 9; }
+:root::view-transition-group(site-footer) { z-index: 10; }
+:root::view-transition-group(site-header) { z-index: 11; }
+
+/* ── Root (body background) and header: switch instantly ── */
+
+:root::view-transition-group(root),
+:root::view-transition-group(site-header),
+:root::view-transition-new(root),
+:root::view-transition-new(site-header) {
+  animation: none;
+}
+
+:root::view-transition-old(root),
+:root::view-transition-old(site-header) {
+  opacity: 0;
+  animation: none;
+}
+
+/* ── Video and its fade ── */
+
+:root::view-transition-new(hero-video),
+:root::view-transition-new(hero-fade) {
+  animation: none;
+}
+
+:root::view-transition-old(hero-video-old),
+:root::view-transition-old(hero-fade-old) {
+  animation: vt-cut 0s var(--vt-video-cut) both;
+}
+
+/* ── Content background ── */
+
+:root::view-transition-old(page-bg-old) {
+  animation: vt-fade-out var(--vt-bg-exit) linear both;
+}
+
+:root::view-transition-new(page-bg) {
+  animation: vt-fade-in var(--vt-enter) var(--vt-ease-out) var(--vt-enter-delay) both;
+}
+
+/* ── Content ── */
+
+:root::view-transition-old(page-old) {
+  /* Zoom around the middle of the screen, not the middle of the page. */
+  transform-origin: 50% var(--vt-origin-y, 50vh);
+  animation:
+    vt-page-out var(--vt-exit) linear both,
+    vt-zoom-out var(--vt-zoom-exit-time) linear both;
+}
+
+:root::view-transition-new(page) {
+  transform-origin: 50% 50vh;
+  animation:
+    vt-page-in var(--vt-enter) var(--vt-ease-out) var(--vt-enter-delay) both,
+    vt-zoom-in var(--vt-zoom-enter-time) var(--vt-ease-out) var(--vt-enter-delay) both;
+}
+
+/* ── Footer: slides to its new position ── */
+
+:root::view-transition-group(site-footer) {
+  animation-duration: var(--vt-footer);
+  animation-timing-function: var(--vt-ease-in-out);
+}
+
+:root::view-transition-old(site-footer) {
+  opacity: 0;
+  animation: none;
+}
+
+:root::view-transition-new(site-footer) {
+  animation: none;
+}
+
+/* ── Header logo text ──
+   Scrolling fades it away; on the new page (back at the top) it blurs and
+   fades back in from where it was, with the new content. The class and the
+   starting values are set by src/scripts/pageTransition.ts. */
+
+.header-group-text.vt-reveal {
+  animation: vt-text-reveal var(--vt-enter) var(--vt-ease-out) var(--vt-enter-delay) both;
+}
+
+@keyframes vt-text-reveal {
+  from {
+    opacity: var(--vt-text-from-opacity, 0);
+    filter: blur(var(--vt-text-from-blur, 6px));
+  }
+}
+
+/* ── Keyframes ── */
+
+/* Held at full opacity until its delay, then gone. */
+@keyframes vt-cut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+    filter: blur(var(--vt-blur));
+  }
+}
+
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    filter: blur(var(--vt-blur));
+  }
+}
+
+@keyframes vt-zoom-out {
+  to { transform: scale(var(--vt-zoom-exit)); }
+}
+
+@keyframes vt-zoom-in {
+  from { transform: scale(var(--vt-zoom-enter)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root::view-transition-group(*),
+  :root::view-transition-old(*),
+  :root::view-transition-new(*),
+  .header-group-text.vt-reveal {
+    animation: none !important;
+  }
+}
