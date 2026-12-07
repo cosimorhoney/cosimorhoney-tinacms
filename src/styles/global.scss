@@ -296,6 +296,12 @@ section.section-wrapper.max-width-full {
     transparent,
     var(--color-app) clamp(386.5px, 53vw, 53vw)
   );
+  /* Continue the solid color a screen-height past the end of the content,
+     behind the footer. Normally the footer hides the fixed video there, but
+     in the page transition the footer slides away, which exposed a strip of
+     the video. A shadow (not a taller box) so the page doesn't get longer:
+     grow 50vh all round, shift down 50vh = from the top to 100vh below. */
+  box-shadow: 0 50vh 0 50vh var(--color-app);
   pointer-events: none;
   content: "";
 }
