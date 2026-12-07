@@ -28,6 +28,22 @@
   }
 }
 
+/* At least one screen tall, with <main> taking up any spare height, so the
+   footer sits at the bottom of short pages instead of leaving a gap under it.
+   (On Tina pages <main> is inside an <astro-island>, which is display:
+   contents, so <main> still counts as a child of <body> here.) */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh; /* fits mobile screens as their toolbars show and hide */
+}
+
+main {
+  flex-grow: 1;
+  align-content: start; /* keep content at the top; the spare height goes below it */
+}
+
 body {
   position: relative;
   margin: 0;
