@@ -5,7 +5,7 @@ import { installDarkMode } from "./darkMode";
 import { createElement, Fragment } from "react";
 import { blockLabel } from "./components/BlockLabel";
 import { buttonsField, linkFields } from "./fields";
-import { youtubeId } from "./utils/youtube";
+import { youtubeId, youtubePlaylist } from "./utils/youtube";
 
 // Helper: Block styling fields
 const blockStylingFields = {
@@ -624,7 +624,10 @@ export default defineConfig({
                 label: templateLabel("youtube", "YouTube"),
                 ui: {
                   itemProps: (item) => {
-                    const name = item?.title || youtubeId(item?.video);
+                    const name =
+                      item?.title ||
+                      youtubeId(item?.video) ||
+                      (youtubePlaylist(item?.video) && "Playlist");
                     return { label: itemLabel("youtube", name) };
                   },
                 },
@@ -634,11 +637,11 @@ export default defineConfig({
                     name: "video",
                     label: "YouTube Video",
                     description:
-                      "Paste the video's link (from the address bar or Share) or just its ID.",
+                      "Paste the video's link (from the address bar or Share) or just its ID. A playlist link works too.",
                     ui: {
                       validate: (value) =>
-                        value && !youtubeId(value)
-                          ? "That doesn't look like a YouTube link or video ID."
+                        value && !youtubeId(value) && !youtubePlaylist(value)
+                          ? "That doesn't look like a YouTube link, video ID or playlist link."
                           : undefined,
                     },
                   },

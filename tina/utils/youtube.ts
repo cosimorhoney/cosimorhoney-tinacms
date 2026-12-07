@@ -5,6 +5,8 @@
   Accepted: dQw4w9WgXcQ, youtu.be/ID, youtube.com/watch?v=ID, /embed/ID,
   /shorts/ID, /live/ID, m./music./youtube-nocookie.com variants, with or
   without https://. A start time in the link (t=90, t=1m30s, start=90) is kept.
+  Playlists work too: youtube.com/playlist?list=…, or any of the above with
+  list=… (plays that video within the playlist).
 */
 
 const ID = /^[\w-]{11}$/;
@@ -34,7 +36,16 @@ export function youtubeId(input?: string | null): string | null {
       url.searchParams.get("v") ??
       url.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/)?.[1];
   }
-  return id && ID.test(id) ? id : null;
+  // "videoseries" (a playlist embed) happens to be 11 characters long.
+  return id && ID.test(id) && id !== "videoseries" ? id : null;
+}
+
+/** The playlist ID from a link's list= parameter, if any. */
+export function youtubePlaylist(input?: string | null): string | null {
+  const value = (input ?? "").trim();
+  if (!value || ID.test(value)) return null;
+  const list = parseUrl(value)?.searchParams.get("list");
+  return list && /^[\w-]+$/.test(list) ? list : null;
 }
 
 /** True for youtube.com/shorts/… links, which are vertical. */
@@ -60,9 +71,11 @@ function youtubeStart(input: string): number | null {
  */
 export function youtubeEmbedUrl(input?: string | null): string | null {
   const id = youtubeId(input);
-  if (!id) return null;
+  const list = youtubePlaylist(input);
+  if (!id && !list) return null;
   const params = new URLSearchParams({ rel: "0", enablejsapi: "1" });
+  if (list) params.set("list", list);
   const start = youtubeStart(input ?? "");
   if (start) params.set("start", String(start));
-  return `https://www.youtube.com/embed/${id}?${params}`;
+  return `https://www.youtube.com/embed/${id ?? "videoseries"}?${params}`;
 }
