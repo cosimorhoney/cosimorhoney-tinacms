@@ -161,6 +161,22 @@ main {
   animation: none;
 }
 
+/* ── Header logo text ──
+   Scrolling fades it away; on the new page (back at the top) it blurs and
+   fades back in from where it was, with the new content. The class and the
+   starting values are set by src/scripts/pageTransition.ts. */
+
+.header-group-text.vt-reveal {
+  animation: vt-text-reveal var(--vt-enter) var(--vt-ease-out) var(--vt-enter-delay) both;
+}
+
+@keyframes vt-text-reveal {
+  from {
+    opacity: var(--vt-text-from-opacity, 0);
+    filter: blur(var(--vt-text-from-blur, 6px));
+  }
+}
+
 /* ── Keyframes ── */
 
 /* Held at full opacity until its delay, then gone. */
@@ -202,7 +218,8 @@ main {
 @media (prefers-reduced-motion: reduce) {
   :root::view-transition-group(*),
   :root::view-transition-old(*),
-  :root::view-transition-new(*) {
+  :root::view-transition-new(*),
+  .header-group-text.vt-reveal {
     animation: none !important;
   }
 }

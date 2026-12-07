@@ -43,7 +43,43 @@ document.addEventListener("astro:after-preparation", () => {
   const mainTop = document.querySelector("main")?.getBoundingClientRect().top ?? 0;
   originY = `${innerHeight / 2 - mainTop}px`;
   setOrigin();
+
+  rememberHeaderText();
 });
 
 // The swap replaces <html>'s attributes, including the style set above.
-document.addEventListener("astro:after-swap", setOrigin);
+document.addEventListener("astro:after-swap", () => {
+  setOrigin();
+  revealHeaderText();
+});
+
+/*
+  The header logo's text fades and blurs away as the page scrolls. The new
+  page starts at the top, where it's fully visible, so instead of popping
+  back it eases in from however hidden it was ("vt-reveal" in
+  page-transition.scss).
+*/
+let headerText: { opacity: number; blur: string } | null = null;
+
+function rememberHeaderText() {
+  const h2 = document.querySelector(".header-group-text h2");
+  if (!h2) return;
+  const style = getComputedStyle(h2);
+  const opacity = parseFloat(style.opacity);
+  headerText =
+    opacity < 0.99
+      ? { opacity, blur: style.filter.match(/blur\(([^)]+)\)/)?.[1] ?? "0px" }
+      : null;
+}
+
+function revealHeaderText() {
+  const text = document.querySelector<HTMLElement>(".header-group-text");
+  if (!text || !headerText) return;
+  text.style.setProperty("--vt-text-from-opacity", String(headerText.opacity));
+  text.style.setProperty("--vt-text-from-blur", headerText.blur);
+  text.classList.add("vt-reveal");
+  text.addEventListener("animationend", () => text.classList.remove("vt-reveal"), {
+    once: true,
+  });
+  headerText = null;
+}
